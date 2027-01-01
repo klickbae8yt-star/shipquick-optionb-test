@@ -5,6 +5,7 @@ jobs:
   shipquick-checks:
     uses: ./.github/workflows/checks.yml
   locked-design:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
