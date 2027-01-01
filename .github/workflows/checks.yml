@@ -1,0 +1,8 @@
+name: checks
+on: { workflow_call: {} }
+permissions: { contents: read }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "synthetic gate"
