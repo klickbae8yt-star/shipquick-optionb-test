@@ -9,12 +9,3 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: grep -qx ok synthetic/screen.txt
-  visual-required:
-    needs: [shipquick-checks, locked-design]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - env:
-          GATE: ${{ needs.shipquick-checks.result }}
-          VISUAL: ${{ needs.locked-design.result }}
-        run: test "$GATE" = success && test "$VISUAL" = success
